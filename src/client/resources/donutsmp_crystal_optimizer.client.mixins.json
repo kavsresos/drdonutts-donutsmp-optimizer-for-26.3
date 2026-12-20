@@ -1,0 +1,11 @@
+{
+	"required": false,
+	"package": "com.donutsmp.crystaloptimizer.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"ClientConnectionMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}
