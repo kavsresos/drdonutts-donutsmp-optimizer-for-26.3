@@ -9,7 +9,6 @@ import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.TimeUnit;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.ChatFormatting;
-import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.HoverEvent;
@@ -43,7 +42,7 @@ public final class OptOutPacketListener {
                 cache.setOptedOut(true);
             }
             if (!cache.hasNotified(key)) {
-                CompletableFuture.delayedExecutor(2L, TimeUnit.SECONDS, Util.backgroundExecutor()).execute(() -> client.execute(() -> {
+                CompletableFuture.delayedExecutor(2L, TimeUnit.SECONDS).execute(() -> client.execute(() -> {
                     if (client.player == null) {
                         return;
                     }
@@ -51,7 +50,7 @@ public final class OptOutPacketListener {
                         return;
                     }
                     cache.markNotified(key);
-                    client.player.displayClientMessage(optimizerDisabledMessage(), false);
+                    client.player.sendSystemMessage(optimizerDisabledMessage());
                 }));
             }
             ClientPlayNetworking.send(OptOutAckPacket.INSTANCE);

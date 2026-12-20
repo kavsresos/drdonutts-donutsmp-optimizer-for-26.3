@@ -30,12 +30,12 @@ public class UseItemOnHandler {
         if (player == null || level == null) {
             return;
         }
-        InteractionHand hand = packet.getHand();
+        InteractionHand hand = packet.hand();
         ItemStack stack = hand == InteractionHand.MAIN_HAND ? player.getMainHandItem() : player.getOffhandItem();
         if (!(stack.getItem() instanceof EndCrystalItem)) {
             return;
         }
-        BlockHitResult hit = packet.getHitResult();
+        BlockHitResult hit = packet.hitResult();
         BlockPos blockPos = hit.getBlockPos();
         if (!this.placementCache.isValid(blockPos)) {
             if (!isValidCrystalBlock(level, blockPos)) {
